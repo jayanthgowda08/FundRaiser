@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom animations and utility classes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseSlow {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 420ms cubic-bezier(.16, .84, .24, 1) both;
+}
+
+.animate-pulse-slow {
+    animation: pulseSlow 2500ms ease-in-out infinite;
+}
+
+.animate-slide-up {
+    animation: slideUp 360ms cubic-bezier(.16, .84, .24, 1) both;
+}
+
+.modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+/* Material-like theme tokens */
+:root {
+    --bg: 255, 255, 255;
+    --surface: 246, 247, 249;
+    --primary: 13, 148, 136;
+    /* teal-600 */
+    --primary-variant: 20, 184, 166;
+    /* teal-500 */
+    --secondary: 217, 119, 6;
+    /* amber-600 */
+    --text: 15, 23, 42;
+    /* slate-900 */
+    --muted: 100, 116, 139;
+    /* slate-500 */
+    --card-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.dark :root,
+.dark {
+    --bg: 17, 24, 39;
+    --surface: 20, 23, 38;
+    --primary: 45, 212, 191;
+    --primary-variant: 20, 184, 166;
+    --secondary: 251, 191, 36;
+    --text: 243, 244, 246;
+    --muted: 148, 163, 184;
+    --card-shadow: 0 10px 30px rgba(2, 6, 23, 0.5);
+}
+
+html,
+body,
+#root {
+    min-height: 100%;
+}
+
+body {
+    background: rgb(var(--bg));
+    color: rgb(var(--text));
+}
+
+/* helper utility classes using tokens */
+.bg-surface {
+    background-color: rgb(var(--surface));
+}
+
+.text-primary {
+    color: rgb(var(--primary));
+}
+
+.text-on {
+    color: rgb(var(--text));
+}
+
+.shadow-card {
+    box-shadow: var(--card-shadow);
+}
